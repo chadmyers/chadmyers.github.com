@@ -4,40 +4,130 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chad Myers</title>
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
+  <link rel="preload" href="fonts/cinzel-latin-500.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root {
-      --bg: #f6f4ef;
-      --fg: #1c1b19;
+    @font-face {
+      font-family: "Cinzel";
+      src: url("fonts/cinzel-latin-500.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #131312;
-        --fg: #ebe8e1;
-      }
-    }
+
     html, body {
       height: 100%;
       margin: 0;
     }
+
     body {
       display: grid;
       place-items: center;
-      background: var(--bg);
-      color: var(--fg);
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      background: #3a3b3d;
     }
+
+    /* A standard 3.5 x 2 inch card in ivory cotton stock. */
+    .card {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(88vw, 35rem);
+      aspect-ratio: 7 / 4;
+      border-radius: 0.2rem;
+      background: linear-gradient(160deg, #f4f0e6 0%, #ebe6da 55%, #e2dccf 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+        0 1px 2px rgba(0, 0, 0, 0.5),
+        0 0.6rem 1.2rem rgba(0, 0, 0, 0.35),
+        0 1.8rem 3.5rem rgba(0, 0, 0, 0.3);
+    }
+
+    /* Paper grain. */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0 0.12  0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    /* Silver foil, pressed into the stock: the dark edge above and the
+       highlight below make the foil read as sunk in. */
+    h1, .border {
+      filter:
+        drop-shadow(0 -0.6px 0.4px rgba(0, 0, 0, 0.45))
+        drop-shadow(0 1px 0 rgba(255, 255, 255, 0.75));
+    }
+
+    /* Foil border, inset from the card edge, with notched corners. */
+    .border {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .border path {
+      fill: none;
+      stroke: url(#foil);
+      stroke-width: 1.4;
+      vector-effect: non-scaling-stroke;
+    }
+    .border circle {
+      fill: url(#foil);
+    }
+
     h1 {
+      position: relative;
       margin: 0;
       padding: 0 1rem;
-      font-size: clamp(2rem, 7vw, 4rem);
-      font-weight: 400;
-      letter-spacing: 0.04em;
+      font-family: "Cinzel", "Trajan Pro", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: clamp(1.25rem, 6vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      margin-right: -0.16em;
+      text-transform: uppercase;
       text-align: center;
+      white-space: nowrap;
+      color: #7d8186;
+      background: linear-gradient(
+        172deg,
+        #a9adb2 0%,
+        #7c8085 28%,
+        #54585d 48%,
+        #b6babe 62%,
+        #6f7378 80%,
+        #8d9196 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
   </style>
 </head>
 <body>
-  <h1>Chad Myers</h1>
+  <main class="card">
+    <svg class="border" viewBox="0 0 700 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="700" y2="400">
+          <stop offset="0" stop-color="#a9adb2"/>
+          <stop offset="0.25" stop-color="#7c8085"/>
+          <stop offset="0.45" stop-color="#5c6065"/>
+          <stop offset="0.6" stop-color="#b6babe"/>
+          <stop offset="0.8" stop-color="#6f7378"/>
+          <stop offset="1" stop-color="#8d9196"/>
+        </linearGradient>
+      </defs>
+      <path d="M36,22 H664 A14,14 0 0 0 678,36 V364 A14,14 0 0 0 664,378 H36 A14,14 0 0 0 22,364 V36 A14,14 0 0 0 36,22 Z"/>
+      <circle cx="22" cy="22" r="2.6"/>
+      <circle cx="678" cy="22" r="2.6"/>
+      <circle cx="678" cy="378" r="2.6"/>
+      <circle cx="22" cy="378" r="2.6"/>
+    </svg>
+    <h1>Chad Myers</h1>
+  </main>
 </body>
 </html>
